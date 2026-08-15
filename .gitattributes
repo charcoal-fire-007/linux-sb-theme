@@ -1,0 +1,14 @@
+# 强制 LF：插件源码与文本文件必须保持 LF-only（分享/校验和依赖此约束）
+* text=auto eol=lf
+*.php text eol=lf
+*.php1 text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+LICENSE text eol=lf
+
+# 二进制：截图不做行尾转换
+*.png binary
