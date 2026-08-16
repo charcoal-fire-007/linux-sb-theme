@@ -1,6 +1,6 @@
 # appearance_theme 1.1.0 发布检查清单
 
-状态：**当前候选的代码、单元测试（`OK 267 checks`）、三数据库测试、字体全量生命周期均已按当前源码哈希通过；最近一次前端变更（高级设置默认收起）已通过针对性前端回归验证。由于本次变更改动了 JavaScript，旧浏览器/视觉报告不再与当前 JavaScript 逐字节一致，只作历史背景。最终 16 文件发布包已按当前源码哈希 `e9bf15f1…` 重建，`SHA256SUMS.txt` 15 条内容校验和、四份源码逐字节一致与 `release-integrity.py` 完整性审计均通过。外部发布和生产安装仍未完成。**
+状态：**当前候选的代码、单元测试（`OK 268 checks`）、三数据库测试、字体全量生命周期均已按当前源码哈希通过；最近一次前端变更（高级设置默认收起）已通过针对性前端回归验证。由于本次变更改动了 JavaScript，旧浏览器/视觉报告不再与当前 JavaScript 逐字节一致，只作历史背景。最终 16 文件发布包已按当前源码哈希 `9b29ab63…` 重建，`SHA256SUMS.txt` 15 条内容校验和、四份源码逐字节一致与 `release-integrity.py` 完整性审计均通过。外部发布和生产安装仍未完成。**
 
 `[x]` 表示已有当前候选证据；`[ ]` 表示尚未执行或仍须由发布负责人决定。
 
@@ -19,12 +19,12 @@
 
 ## 2. 当前权威源与提取资产
 
-- [x] `plugin.php` 为 199421 字节。
-- [x] `plugin.php` SHA-256 为 `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5`。
+- [x] `plugin.php` 为 170524 字节。
+- [x] `plugin.php` SHA-256 为 `9b29ab6392ca50a460a50a0c1768bb59d4311a0b4451c5a847d16064e4bce0cf`。
 - [x] `plugin.php` 为 LF-only。
-- [x] fenced share body 为 199432 字节，距 200000 上限剩余 568 字节。
-- [x] 提取 CSS 为 77480 字节，SHA-256 `5eedbc0d75541fa5f44f83630de43b058687531c6b0be462ba69f65e25c5b619`。
-- [x] 提取 JavaScript 为 48871 字节，SHA-256 `ded53eca79076b72292d87ceec910f3d4c1194f9768162d96febf323c7949f0e`。
+- [x] fenced share body 为 170535 字节，距 200000 上限剩余 29465 字节。
+- [x] 提取 CSS 为 48932 字节，SHA-256 `484a068f4d11b4d33fb7c9b2f3ad64674004d576d998ca84f5f7e8093047c3d7`。
+- [x] 提取 JavaScript 为 48724 字节，SHA-256 `0fafe685a21d4d77b7c1e8143e8c598ad7b4cf3d741eb8e468e53de3d4fe4b58`。
 - [x] 提取 JavaScript 的 `node --check` 通过。
 - [x] 已注明本次前端变更后 JavaScript 与上一浏览器候选不再逐字节一致。
 - [x] 已注明部署聚合资产可能因宿主包装而有不同字节数/哈希。
@@ -84,9 +84,9 @@
 
 ## 6. 单元与当前生命周期报告
 
-- [x] PHP 单元测试为 `OK 267 checks`。
-- [x] `custom-font-full-lifecycle-report.json` 对应当前源码哈希 `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5` 并通过。
-- [x] `disclosure-regression-report.json` 对应当前源码哈希 `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5` 并通过（高级设置默认收起、逐组独立展开、保存不变脏、四视口无横向溢出）。
+- [x] PHP 单元测试为 `OK 268 checks`。
+- [x] `custom-font-full-lifecycle-report.json` 对应当前源码哈希 `9b29ab6392ca50a460a50a0c1768bb59d4311a0b4451c5a847d16064e4bce0cf` 并通过。
+- [x] `disclosure-regression-report.json` 对应当前源码哈希 `9b29ab6392ca50a460a50a0c1768bb59d4311a0b4451c5a847d16064e4bce0cf` 并通过（高级设置默认收起、逐组独立展开、保存不变脏、四视口无横向溢出）。
 - [x] `custom-font-server-lifecycle-report.json` 为紧邻前一候选后端证据（本次前端变更未改动后端逻辑）。
 - [x] 服务端生命周期确认匿名请求返回 `404`。
 - [x] 服务端生命周期确认 Poppins 返回 `200`，条件请求返回 `304`。
@@ -115,7 +115,7 @@
 - [x] `custom-font-release-browser-report.json` 来自上一前端候选。
 - [x] `custom-font-visual-regression-report.json` 来自上一前端候选。
 - [x] 当前重新提取的 CSS 与该候选逐字节一致。
-- [x] 当前重新提取的 JavaScript 与该候选**不再逐字节一致**（48871 对 49446 字节）。
+- [x] 当前重新提取的 JavaScript 与该候选**不再逐字节一致**（48724 对 49446 字节）。
 - [x] 因此两份旧报告仅作历史回归背景，不再是当前 JavaScript 的 byte-identical 证据。
 - [x] 文档明确它们不是针对当前候选的全新浏览器/视觉重跑。
 - [x] 历史 Chrome 151 记录外部请求阻断 16、控制台错误 0。
@@ -148,14 +148,14 @@
 
 ## 11. 最终发布包与完整性
 
-- [x] 从当前权威源（`e9bf15f1…`）重建最终 `appearance_theme-1.1.0/` 发布目录。
+- [x] 从当前权威源（`9b29ab63…`）重建最终 `appearance_theme-1.1.0/` 发布目录。
 - [x] 最终发布目录精确匹配 16 文件 allowlist，并包含恰好 7 张截图。
 - [x] 重新生成最终 `SHA256SUMS.txt`；15 个内容文件全部校验通过。
 - [x] 权威源、本地部署、发布 `plugin.php` 和发布 `.php1` 逐字节一致。
-- [x] 四份插件源码 SHA-256 均为 `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5`。
+- [x] 四份插件源码 SHA-256 均为 `9b29ab6392ca50a460a50a0c1768bb59d4311a0b4451c5a847d16064e4bce0cf`。
 - [x] 最终发布目录不含数据库、凭据、Cookie、缓存、测试夹具、解码器、FontTools、用户上传字体或符号链接。
 - [x] 完成最终多副本、LF-only 和 fenced `<= 200000` 完整性检查。
-- [x] `release-integrity.py` 返回 `RELEASE OK files=16 screenshots=7 source_sha256=e9bf15f1…`。
+- [x] `release-integrity.py` 返回 `RELEASE OK files=16 screenshots=7 source_sha256=9b29ab63…`。
 - [x] 最终包、哈希、七张截图、样例 JSON 和第三方说明对应同一候选。
 
 ## 12. 发布负责人必须决定

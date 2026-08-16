@@ -55,7 +55,7 @@
 
 ### 与内置字体的区别
 
-插件源码原有的 Poppins 400/600 normal Latin WOFF2 与 JetBrains Mono 400 normal Latin WOFF2 仍作为 Fontsource `5.3.0` data URL 嵌入，用于内置体验并继续遵循 SIL Open Font License 1.1。账号上传字体则保存在站点数据库中，经私有路由按会话提供，不属于插件随附的第三方字体。
+插件仅内嵌 Poppins 400/600 normal Latin WOFF2（Fontsource `5.3.0` data URL），用于界面字体并遵循 SIL Open Font License 1.1；代码字体不再内嵌，回退系统等宽或用户上传字体。账号上传字体保存在站点数据库中，经私有路由按会话提供，不属于插件随附的第三方字体。
 
 完整归属与许可证正文见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 
@@ -201,19 +201,19 @@ schema_version, name, light, dark
 
 ### 当前候选已验证
 
-- PHP 单元测试：`OK 267 checks`。
+- PHP 单元测试：`OK 268 checks`。
 - SQLite：`SQLITE OK 89 checks`。
 - MySQL 8.4：`MYSQL OK 89 checks`。
 - PostgreSQL 17：`PGSQL OK 89 checks`。
 - 提取 JavaScript 的 `node --check`：通过。
 - 后台插件卡片：2 个 hooks、4 个 routes；无 `content.before_delete`。
-- 完整生命周期验证在当前源码哈希 `e9bf15f1…` 下通过。
+- 完整生命周期验证在当前源码哈希 `9b29ab63…` 下通过。
 - 最近一次前端变更（高级设置默认收起、移除底部保存状态文字、“我的配色”重命名/删除改为内联在所选卡片下方、删除代码/引用字段上误导性的“启用 Markdown 渲染后显示…”提示、统一基础设置右列控件对齐（px 单位移入数字框内、字体行按钮右对齐，各行控件右边缘一致）；对 linux.sb 只读核实其引擎会渲染 <pre><code>/<code>/<blockquote>，故这些字段本就生效）通过针对性前端回归 `disclosure-regression-report.json`、`footer-check-report.json` 与 `inline-actions-report.json`（均为 Playwright chromium、外部请求全部中止）：进入高级设置时四组全部收起、逐组独立展开（7/4/6/6 项）、可再次收起、从基础设置切回仍收起、展开不弄脏保存；底部无任何状态文字，编辑后保存启用、放弃修改后禁用，有未保存修改时 `beforeunload` 弹窗触发、干净状态不触发；重命名/删除内联渲染在选中的个人配色卡片正下方、随选择切换、重命名编辑器就地替换；1280/960/375/320 px 无横向溢出、控制台错误 0，且不修改已保存账号状态。
 - 真实 HTTP 服务器字体生命周期（紧邻前一候选后端证据，本次前端变更未改动后端逻辑）：有效上传与重建、私有 `200`/`304`、匿名/错误哈希/旧哈希/已删除字体路由 `404`、损坏 Brotli `422`、无效或超限上传 `422`、替换与删除均符合预期。
 
 ### 历史前端浏览器/视觉报告的适用范围
 
-由于本次“高级设置默认收起”变更改动了 JavaScript，当前 JavaScript 与既有 Chrome 151/Edge 151 浏览器报告和视觉报告对应的候选**不再逐字节一致**（48871 对 49446 字节）。这些报告只作为历史回归背景，**不再是当前 JavaScript 的 byte-identical 证据，也没有针对当前候选重跑，不得写成已重跑**。当前前端证据以上述 disclosure 回归和 `OK 267 checks` 单元测试为准。
+由于本次“高级设置默认收起”变更改动了 JavaScript，当前 JavaScript 与既有 Chrome 151/Edge 151 浏览器报告和视觉报告对应的候选**不再逐字节一致**（48724 对 49446 字节）。这些报告只作为历史回归背景，**不再是当前 JavaScript 的 byte-identical 证据，也没有针对当前候选重跑，不得写成已重跑**。当前前端证据以上述 disclosure 回归和 `OK 268 checks` 单元测试为准。
 
 - 历史 Chrome 151 和 Edge 151 报告各覆盖 16 个被阻断的外部请求、0 个页面错误，以及上传、替换、自定义字体宽度、私有 `200`/`304`、损坏字体 `422`、删除、JSON 导入/导出。
 - 历史视觉报告记录 6 个被阻断的外部请求、0 个错误；1280、960、375、320 px 均无横向溢出，对应操作高度分别为 30、30、44、44 px。
@@ -223,7 +223,7 @@ schema_version, name, light, dark
 
 当前本地账号状态为用户自行保存的 Typora Docsify / 浅色，字体行 0、字体引用 0，三张插件表均为精确级联外键；前端回归测试未修改该状态。
 
-最终 16 文件发布目录需按当前权威源哈希 `e9bf15f1…` 重建并重新生成 `SHA256SUMS.txt`，再核对四份源码逐字节一致并通过 `release-integrity.py`。完整当前边界见 [TEST-REPORT.md](TEST-REPORT.md)。只声明在本地 bbs1org v8.5.29 候选环境验证，更早版本不作承诺。
+最终 16 文件发布目录需按当前权威源哈希 `9b29ab63…` 重建并重新生成 `SHA256SUMS.txt`，再核对四份源码逐字节一致并通过 `release-integrity.py`。完整当前边界见 [TEST-REPORT.md](TEST-REPORT.md)。只声明在本地 bbs1org v8.5.29 候选环境验证，更早版本不作承诺。
 
 ## 当前权威源指标
 
@@ -231,11 +231,11 @@ schema_version, name, light, dark
 
 | 对象 | 大小 | SHA-256 |
 |---|---:|---|
-| `app/plugins/appearance_theme/plugin.php` | 199421 字节 | `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5` |
-| 提取 CSS | 77480 字节 | `5eedbc0d75541fa5f44f83630de43b058687531c6b0be462ba69f65e25c5b619` |
-| 提取 JavaScript | 48871 字节 | `ded53eca79076b72292d87ceec910f3d4c1194f9768162d96febf323c7949f0e` |
+| `app/plugins/appearance_theme/plugin.php` | 170524 字节 | `9b29ab6392ca50a460a50a0c1768bb59d4311a0b4451c5a847d16064e4bce0cf` |
+| 提取 CSS | 48932 字节 | `484a068f4d11b4d33fb7c9b2f3ad64674004d576d998ca84f5f7e8093047c3d7` |
+| 提取 JavaScript | 48724 字节 | `0fafe685a21d4d77b7c1e8143e8c598ad7b4cf3d741eb8e468e53de3d4fe4b58` |
 
-权威源码为 LF-only。用于 bbs1org 分享字段的 fenced body 为 199432 字节，不超过 200000 字节限制，剩余 568 字节。该数值和本地制品都不表示已经执行“分享”或获得外部发布授权。
+权威源码为 LF-only。用于 bbs1org 分享字段的 fenced body 为 170535 字节，不超过 200000 字节限制，剩余 29465 字节。该数值和本地制品都不表示已经执行“分享”或获得外部发布授权。
 
 ## 安全边界
 

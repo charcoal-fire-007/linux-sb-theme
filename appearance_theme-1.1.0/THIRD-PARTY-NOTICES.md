@@ -22,7 +22,7 @@
 
 站点管理员必须自行选择和安装相应工具，并独立负责该工具及其依赖的许可证合规、安全更新、来源验证、服务账号执行权限和运行环境配置。这里对外部工具的兼容性说明不构成对其许可证的授予，也不把外部工具变成插件随附内容。
 
-插件采用 fail closed 边界：服务器缺少可用 decoder 时，新字体上传不会被接受；数据库旧行若缺少或具有无效的 `stream_length` 重建标记，其字体不会被提供或启用，必须由有权用户在 decoder 正确配置后重新上传。这个外部部署前置条件与下文 Fontsource 字体不同：Poppins 和 JetBrains Mono 的指定 WOFF2 是插件源码中实际内嵌、随插件提供并由本文件保留完整 OFL-1.1 归属和许可证正文的字体资产。
+插件采用 fail closed 边界：服务器缺少可用 decoder 时，新字体上传不会被接受；数据库旧行若缺少或具有无效的 `stream_length` 重建标记，其字体不会被提供或启用，必须由有权用户在 decoder 正确配置后重新上传。这个外部部署前置条件与下文 Fontsource 字体不同：Poppins 的指定 WOFF2 是插件源码中实际内嵌、随插件提供并由本文件保留完整 OFL-1.1 归属和许可证正文的字体资产。（原内嵌的 JetBrains Mono 代码字体已在当前版本移除，代码字体改为回退系统等宽或用户上传字体。）
 
 ## Blackout Theme
 
@@ -68,7 +68,7 @@ Blackout 使用插件的系统 UI 字体和系统等宽字体回退，没有专�
 
 本插件只研究并映射上游配色关系到固定的 bbs1org 论坛语义字段，没有复制或再分发上游 CSS、选择器、截图或下载归档。插件中的 Mist Blue 深色是独立制作的论坛适配，不是 itworksig 或上游项目发布的深色主题。
 
-Mist Blue 复用本地可用的 `LXGW WenKai` 字体回退和插件已有的嵌入 JetBrains Mono；没有随该预设新增字体文件或远程请求。JetBrains Mono 的 OFL-1.1 归属及完整许可证正文使用下述现有内容。
+Mist Blue 复用本地可用的 `LXGW WenKai` 字体回退和系统等宽字体（代码字体 `Fira Code` 未内嵌，回退系统等宽）；没有随该预设新增字体文件或远程请求。
 
 本说明记录 Mist Blue 上游 MIT 来源边界，不重复粘贴第二份完整 MIT License。Mist Blue 的上游许可证不自动决定 `appearance_theme` 插件整体许可证。
 
@@ -85,20 +85,13 @@ Typora Docsify 等内置体验使用以下来自 Fontsource `5.3.0`、作为 dat
 - 项目来源：https://github.com/itfoundry/Poppins
 - 许可证：SIL Open Font License 1.1
 
-### JetBrains Mono
+> 说明：早期版本曾内嵌 JetBrains Mono 400 Latin WOFF2 作为代码字体。为满足 bbs1.org 官方分享的体积上限，当前版本已移除该内嵌字体；代码字体改为回退系统等宽或用户上传字体，内置预设代码字体名改用 `Fira Code`（系统字体，未随插件内嵌，无需在此声明许可证）。
 
-- Fontsource 页面：https://fontsource.org/fonts/jetbrains-mono
-- 嵌入子集：Latin WOFF2
-- 嵌入字重/样式：400 normal
-- Copyright 2020 The JetBrains Mono Project Authors
-- 项目来源：https://github.com/JetBrains/JetBrainsMono
-- 许可证：SIL Open Font License 1.1
-
-三个随插件提供的 WOFF2 以 data URL 嵌入单文件 `plugin.php`，因此不需要独立字体二进制文件。插件不使用 Google Fonts，也不会为这些内置字体发起运行时远程字体请求。
+内嵌 Poppins 的 WOFF2 以 data URL 嵌入单文件 `plugin.php`，因此不需要独立字体二进制文件。插件不使用 Google Fonts，也不会为内置字体发起运行时远程字体请求。
 
 完整 Source Han Sans 因体积超过 5.4 MB 未嵌入；中文、日文、韩文使用系统 CJK 字体回退。
 
-Poppins 和 JetBrains Mono 共享的完整 SIL Open Font License 1.1 正文如下。
+Poppins 的完整 SIL Open Font License 1.1 正文如下。
 
 ```text
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

@@ -63,20 +63,20 @@ user_id -> app_users(id) ON DELETE CASCADE
 
 ### 当前验证结果
 
-- PHP 单元测试：`OK 267 checks`。
+- PHP 单元测试：`OK 268 checks`。
 - SQLite：`SQLITE OK 89 checks`。
 - MySQL 8.4：`MYSQL OK 89 checks`。
 - PostgreSQL 17：`PGSQL OK 89 checks`。
 - 提取 JavaScript 的 `node --check`：通过。
 - 后台插件卡片确认 2 个 hooks、4 个 routes，且无 `content.before_delete`。
-- 完整生命周期验证在当前源码哈希 `e9bf15f1…` 下通过。
+- 完整生命周期验证在当前源码哈希 `9b29ab63…` 下通过。
 - 最近一次前端变更：（1）高级设置不再默认展开首个分组，点击后四组全部收起、可分别展开/收起；（2）移除页面底部“有未保存修改 / 尚未保存到账号 / 需要保存以升级账号配色”状态文字及元素，未保存状态改由保存按钮可用性与离开页面时的 `beforeunload` 确认弹窗承担；（3）“我的配色”的“重命名 / 删除”不再固定在网格左下角，改为内联渲染在被选中的个人配色卡片正下方，未选中不显示、随所选卡片显示，重命名编辑器也在同一卡片下方替换这两个按钮；（4）删除代码/行内代码/引用字段上误导性的“启用 Markdown 渲染后显示…”提示（对 linux.sb 只读核实其引擎会渲染 <pre><code>/<code>/<blockquote> 且无语法高亮库，这些字段本就生效）；（5）统一基础设置右列控件对齐：数字单位（px）移入输入框内右侧、字体行下拉填满且按钮右对齐，颜色/字体/字号/密度各行控件右边缘一致。
 - 上述变更通过针对性前端回归 `disclosure-regression-report.json`、`footer-check-report.json` 与 `inline-actions-report.json`（均为 Playwright chromium、外部请求全部中止）：高级设置四组默认收起且逐组独立展开；底部无状态文字，编辑后保存启用、放弃修改后禁用、`beforeunload` 仅在有未保存修改时触发；重命名/删除内联渲染于选中卡片正下方、随选择切换、重命名编辑器就地替换；1280/960/375/320 px 无横向溢出、控制台错误 0，且不修改已保存账号状态。
 - 真实 HTTP 服务器字体生命周期（紧邻前一候选后端证据，本次前端变更未改动后端逻辑）：有效上传与重建、私有 `200`/`304`、匿名/错误哈希/旧哈希/已删除字体路由 `404`、损坏 Brotli `422`、无效或超限上传 `422`、替换、删除，以及完整数据库基线恢复。
 
 ### 历史浏览器与视觉证据
 
-- 由于本次“高级设置默认收起”变更改动了 JavaScript，当前 JavaScript 与既有 Chrome 151/Edge 151 浏览器报告及视觉报告对应的候选**不再逐字节一致**（48871 对 49446 字节）。
+- 由于本次“高级设置默认收起”变更改动了 JavaScript，当前 JavaScript 与既有 Chrome 151/Edge 151 浏览器报告及视觉报告对应的候选**不再逐字节一致**（48724 对 49446 字节）。
 - 因此这些报告只作为历史回归背景，不再是当前 JavaScript 的 byte-identical 证据，也没有针对当前候选重跑，不得表述为已重跑。
 - 历史 Chrome 151 和 Edge 151 报告各覆盖 16 个被阻断的外部请求、0 个页面错误，以及上传、替换、自定义字体宽度、私有 `200`/`304`、损坏字体 `422`、删除和 JSON 导入/导出。
 - 历史视觉报告记录 6 个被阻断的外部请求、0 个错误；1280、960、375、320 px 均无横向溢出，对应操作高度为 30、30、44、44 px。
@@ -84,10 +84,10 @@ user_id -> app_users(id) ON DELETE CASCADE
 
 ### 当前权威源指标
 
-- 插件源码：199421 字节，SHA-256 `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5`，LF-only。
-- fenced share body：199432 字节，`<= 200000`，剩余 568 字节。
-- 提取 CSS：77480 字节，SHA-256 `5eedbc0d75541fa5f44f83630de43b058687531c6b0be462ba69f65e25c5b619`。
-- 提取 JavaScript：48871 字节，SHA-256 `ded53eca79076b72292d87ceec910f3d4c1194f9768162d96febf323c7949f0e`。
+- 插件源码：170524 字节，SHA-256 `9b29ab6392ca50a460a50a0c1768bb59d4311a0b4451c5a847d16064e4bce0cf`，LF-only。
+- fenced share body：170535 字节，`<= 200000`，剩余 29465 字节。
+- 提取 CSS：48932 字节，SHA-256 `484a068f4d11b4d33fb7c9b2f3ad64674004d576d998ca84f5f7e8093047c3d7`。
+- 提取 JavaScript：48724 字节，SHA-256 `0fafe685a21d4d77b7c1e8143e8c598ad7b4cf3d741eb8e468e53de3d4fe4b58`。
 - 部署后的聚合资产可能因宿主包装器而有不同字节数或哈希；上述指标只针对当前权威源和直接提取资产。
 - 最终 16 文件发布目录需按当前权威源哈希重建并重新生成 `SHA256SUMS.txt`，再核对四份源码逐字节一致并通过完整性审计。这些本地制品不表示已经执行 bbs1org“分享”。
 
@@ -101,7 +101,7 @@ user_id -> app_users(id) ON DELETE CASCADE
 
 ### 内置字体与第三方边界
 
-- Fontsource `5.3.0` 的 Poppins 400/600 normal Latin WOFF2 与 JetBrains Mono 400 normal Latin WOFF2 仍作为 data URL 嵌入 `plugin.php`，继续遵循 SIL Open Font License 1.1。
+- 仅内嵌 Fontsource `5.3.0` 的 Poppins 400/600 normal Latin WOFF2（data URL），遵循 SIL Open Font License 1.1；为满足 bbs1.org 官方分享的体积上限，移除了原内嵌的 JetBrains Mono 代码字体，代码字体改为回退系统等宽或用户上传字体，内置预设代码字体改用 Fira Code。
 - 账号上传字体与上述随插件嵌入字体严格分离：前者在站点数据库中按账号私有存储，后者属于插件自带第三方资源。
 - Blackout 与 Mist Blue 上游 MIT、Typora Docsify 上游未声明许可证等既有来源、适配和许可证说明不变。
 - 插件整体许可证、免费/付费、源码公开、生产部署和用户上传字体治理决定保持未决；本次功能和验证不替用户作出决定。

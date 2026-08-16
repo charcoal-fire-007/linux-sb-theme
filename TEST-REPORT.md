@@ -9,11 +9,11 @@
 
 ## 1. 当前结论
 
-账号级自定义 UI 字体当前候选已经完成代码级、数据库级和生命周期验证。PHP 单元测试为 `OK 267 checks`；SQLite、MySQL 8.4、PostgreSQL 17 各为 `89 checks`；`custom-font-full-lifecycle-report.json` 已按当前源码哈希通过；`custom-font-server-lifecycle-report.json` 为紧邻前一候选的后端证据（本次前端变更未改动后端逻辑）。
+账号级自定义 UI 字体当前候选已经完成代码级、数据库级和生命周期验证。PHP 单元测试为 `OK 268 checks`；SQLite、MySQL 8.4、PostgreSQL 17 各为 `89 checks`；`custom-font-full-lifecycle-report.json` 已按当前源码哈希通过；`custom-font-server-lifecycle-report.json` 为紧邻前一候选的后端证据（本次前端变更未改动后端逻辑）。
 
 最近一次前端变更包含五项：（1）“高级设置”不再默认展开首个分组，点击后四组全部收起、用户可分别展开/收起；（2）移除页面底部“有未保存修改 / 尚未保存到账号 / 需要保存以升级账号配色”状态文字及其状态元素，未保存状态改由保存按钮可用性以及用户尝试离开页面时的浏览器确认弹窗（`beforeunload`）承担；（3）“我的配色”的“重命名 / 删除”不再固定在网格左下角，改为内联渲染在被选中的那张个人配色卡片正下方（与“另存为新配色”编辑器同一位置模式），未选中时不显示，选中后随所选卡片显示，重命名编辑器也在同一卡片下方替换这两个按钮；（4）删除“帖子正文/字体与外观”里代码、行内代码、引用相关字段上的“启用 Markdown 渲染后显示…”提示文字（对 linux.sb 只读核实：该论坛引擎服务端会把代码块渲染为 `<pre><code>`、行内代码为 `<code>`、引用为 `<blockquote>`，无语法高亮库，因此这些字段本就生效，原提示反而误导）；（5）统一基础设置右列控件的对齐：数字字段的单位（px）改为渲染在输入框内右侧，字体行下拉填满、上传/更换/移除按钮右对齐，使颜色、字体、字号、密度各行控件右边缘一致。五项都是前端变更（CSS 随之变化）。前端证据为 `disclosure-regression-report.json`、`footer-check-report.json` 与 `inline-actions-report.json`（均为 Playwright chromium、外部请求全部中止）：高级设置四组默认收起且逐组独立展开；底部无任何状态文字；编辑字段后保存按钮启用、放弃修改后禁用、有未保存修改时 `beforeunload` 弹窗触发、干净状态不触发；重命名/删除内联渲染在选中卡片正下方、随选择切换、重命名编辑器就地替换；控制台错误 0，且不修改已保存账号状态（内联测试所用草稿全部通过“放弃修改”丢弃）。
 
-由于 JavaScript 已变化，`custom-font-release-browser-report.json` 与 `custom-font-visual-regression-report.json` 与当前 JavaScript **不再逐字节一致**（48871 对 49446 字节），只作为历史回归背景，不得写成针对当前候选的全新浏览器/视觉重跑。
+由于 JavaScript 已变化，`custom-font-release-browser-report.json` 与 `custom-font-visual-regression-report.json` 与当前 JavaScript **不再逐字节一致**（48724 对 49446 字节），只作为历史回归背景，不得写成针对当前候选的全新浏览器/视觉重跑。
 
 最终 16 文件发布目录需按当前权威源哈希重建并重新生成校验和后才能通过完整性审计。尚未点击 bbs1org“分享”，没有执行任何公共发布，也没有在生产环境安装。
 
@@ -40,15 +40,15 @@
 
 | 检查 | 当前结果 |
 |---|---|
-| 权威插件源码 | 199421 字节 |
-| 源码 SHA-256 | `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5` |
+| 权威插件源码 | 170524 字节 |
+| 源码 SHA-256 | `9b29ab6392ca50a460a50a0c1768bb59d4311a0b4451c5a847d16064e4bce0cf` |
 | 源码换行 | LF-only |
-| fenced share body | 199432 字节，距 200000 上限剩余 568 字节 |
+| fenced share body | 170535 字节，距 200000 上限剩余 29465 字节 |
 | manifest | `1.1.0` / schema `2` / 每模式 27 字段 |
 | hooks / routes | 2 / 4 |
 | `content.before_delete` | 不存在 |
-| 提取 CSS | 77480 字节，SHA-256 `5eedbc0d75541fa5f44f83630de43b058687531c6b0be462ba69f65e25c5b619` |
-| 提取 JavaScript | 48871 字节，SHA-256 `ded53eca79076b72292d87ceec910f3d4c1194f9768162d96febf323c7949f0e` |
+| 提取 CSS | 48932 字节，SHA-256 `484a068f4d11b4d33fb7c9b2f3ad64674004d576d998ca84f5f7e8093047c3d7` |
+| 提取 JavaScript | 48724 字节，SHA-256 `0fafe685a21d4d77b7c1e8143e8c598ad7b4cf3d741eb8e468e53de3d4fe4b58` |
 | JavaScript 语法 | `node --check` 通过 |
 
 部署后的聚合 CSS/JavaScript 可能被宿主包装，因此部署响应的字节数或哈希不必与直接提取值相同。fenced body 低于分享上限只证明当前源码可以容纳，不表示已执行“分享”或获得外部发布授权。
@@ -57,7 +57,7 @@
 
 ### 4.1 单元测试
 
-- PHP 单元测试：`OK 267 checks`。
+- PHP 单元测试：`OK 268 checks`。
 - 覆盖 manifest/schema、账号字体替换、私有路由、portable JSON 负向边界、可信解码器解析与执行限制、数据库外键形状验证、失败关闭，以及“高级设置不默认展开分组、分组仍可手动展开”的前端断言等当前候选行为。
 
 ### 4.2 三数据库结果
@@ -119,11 +119,11 @@ SQLite、MySQL 8.4、PostgreSQL 17 均进一步验证：
 | 报告 | 候选状态 | 结果 |
 |---|---|---|
 | `custom-font-lifecycle-report.json` | 前一候选（后端未变） | 通过 |
-| `custom-font-full-lifecycle-report.json` | 当前源码哈希 `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5` | 通过 |
+| `custom-font-full-lifecycle-report.json` | 当前源码哈希 `9b29ab6392ca50a460a50a0c1768bb59d4311a0b4451c5a847d16064e4bce0cf` | 通过 |
 | `custom-font-server-lifecycle-report.json` | 紧邻前一候选后端证据（本次前端变更未改动后端） | 通过 |
-| `disclosure-regression-report.json` | 当前源码哈希 `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5` | 通过 |
-| `footer-check-report.json` | 当前源码哈希 `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5` | 通过 |
-| `inline-actions-report.json` | 当前源码哈希 `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5` | 通过 |
+| `disclosure-regression-report.json` | 当前源码哈希 `9b29ab6392ca50a460a50a0c1768bb59d4311a0b4451c5a847d16064e4bce0cf` | 通过 |
+| `footer-check-report.json` | 当前源码哈希 `9b29ab6392ca50a460a50a0c1768bb59d4311a0b4451c5a847d16064e4bce0cf` | 通过 |
+| `inline-actions-report.json` | 当前源码哈希 `9b29ab6392ca50a460a50a0c1768bb59d4311a0b4451c5a847d16064e4bce0cf` | 通过 |
 
 ### 6.1 服务端生命周期精确结果
 
@@ -185,10 +185,10 @@ SQLite、MySQL 8.4、PostgreSQL 17 均进一步验证：
 
 `custom-font-release-browser-report.json` 和 `custom-font-visual-regression-report.json` 是**上一前端候选**生成的报告。当前重新提取资产为：
 
-- CSS：77480 字节，SHA-256 `5eedbc0d75541fa5f44f83630de43b058687531c6b0be462ba69f65e25c5b619`（未变）；
-- JavaScript：48871 字节，SHA-256 `ded53eca79076b72292d87ceec910f3d4c1194f9768162d96febf323c7949f0e`（已变）。
+- CSS：48932 字节，SHA-256 `484a068f4d11b4d33fb7c9b2f3ad64674004d576d998ca84f5f7e8093047c3d7`（未变）；
+- JavaScript：48724 字节，SHA-256 `0fafe685a21d4d77b7c1e8143e8c598ad7b4cf3d741eb8e468e53de3d4fe4b58`（已变）。
 
-由于本次“高级设置默认收起”变更改动了 JavaScript，当前 JavaScript 与这两份报告对应的候选**不再逐字节一致**（48871 对 49446 字节）。因此它们只能作为历史回归背景，**不是当前 JavaScript 的 byte-identical 证据**，任何发布说明都不得写成针对当前候选“已重新运行”的浏览器/视觉回归。当前前端证据以第 7 节的 disclosure 回归和 `OK 267 checks` 单元测试为准。
+由于本次“高级设置默认收起”变更改动了 JavaScript，当前 JavaScript 与这两份报告对应的候选**不再逐字节一致**（48724 对 49446 字节）。因此它们只能作为历史回归背景，**不是当前 JavaScript 的 byte-identical 证据**，任何发布说明都不得写成针对当前候选“已重新运行”的浏览器/视觉回归。当前前端证据以第 7 节的 disclosure 回归和 `OK 268 checks` 单元测试为准。
 
 ### 8.2 历史浏览器报告结果
 
@@ -242,9 +242,9 @@ schema_version, name, light, dark
 - [x] 从当前权威源重建 `appearance_theme-1.1.0/`。
 - [x] 最终目录精确包含 16 个 allowlist 文件和 7 张规范截图。
 - [x] `SHA256SUMS.txt` 精确覆盖其余 15 个文件，全部校验通过。
-- [x] 权威源、本地部署、发布 `plugin.php` 与发布 `.php1` 四份源码逐字节一致，SHA-256 均为 `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5`。
+- [x] 权威源、本地部署、发布 `plugin.php` 与发布 `.php1` 四份源码逐字节一致，SHA-256 均为 `9b29ab6392ca50a460a50a0c1768bb59d4311a0b4451c5a847d16064e4bce0cf`。
 - [x] 发布目录不含符号链接、独立字体、decoder/FontTools、数据库、凭据、Cookie、测试、缓存或临时文件。
-- [x] `release-integrity.py` 返回 `RELEASE OK files=16 screenshots=7 source_sha256=e9bf15f1…`。
+- [x] `release-integrity.py` 返回 `RELEASE OK files=16 screenshots=7 source_sha256=9b29ab63…`。
 - [x] 最终包、哈希、截图、样例 JSON 和第三方说明对应同一候选。
 
 最终本地制品已就绪，但这不表示已获得外部发布授权或执行公开分享。
