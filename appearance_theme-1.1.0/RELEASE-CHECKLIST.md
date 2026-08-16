@@ -1,6 +1,6 @@
 # appearance_theme 1.1.0 发布检查清单
 
-状态：**当前候选的代码、单元测试（`OK 267 checks`）、三数据库测试、字体全量生命周期均已按当前源码哈希通过；最近一次前端变更（高级设置默认收起）已通过针对性前端回归验证。由于本次变更改动了 JavaScript，旧浏览器/视觉报告不再与当前 JavaScript 逐字节一致，只作历史背景。最终 16 文件发布包已按当前源码哈希 `075d702a…` 重建，`SHA256SUMS.txt` 15 条内容校验和、四份源码逐字节一致与 `release-integrity.py` 完整性审计均通过。外部发布和生产安装仍未完成。**
+状态：**当前候选的代码、单元测试（`OK 267 checks`）、三数据库测试、字体全量生命周期均已按当前源码哈希通过；最近一次前端变更（高级设置默认收起）已通过针对性前端回归验证。由于本次变更改动了 JavaScript，旧浏览器/视觉报告不再与当前 JavaScript 逐字节一致，只作历史背景。最终 16 文件发布包已按当前源码哈希 `e9bf15f1…` 重建，`SHA256SUMS.txt` 15 条内容校验和、四份源码逐字节一致与 `release-integrity.py` 完整性审计均通过。外部发布和生产安装仍未完成。**
 
 `[x]` 表示已有当前候选证据；`[ ]` 表示尚未执行或仍须由发布负责人决定。
 
@@ -19,10 +19,10 @@
 
 ## 2. 当前权威源与提取资产
 
-- [x] `plugin.php` 为 199413 字节。
-- [x] `plugin.php` SHA-256 为 `075d702a5e4ba4f07191196ed63d74b1d5bd524a52ee4ff5590fc1a4cc79f772`。
+- [x] `plugin.php` 为 199421 字节。
+- [x] `plugin.php` SHA-256 为 `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5`。
 - [x] `plugin.php` 为 LF-only。
-- [x] fenced share body 为 199424 字节，距 200000 上限剩余 576 字节。
+- [x] fenced share body 为 199432 字节，距 200000 上限剩余 568 字节。
 - [x] 提取 CSS 为 77480 字节，SHA-256 `5eedbc0d75541fa5f44f83630de43b058687531c6b0be462ba69f65e25c5b619`。
 - [x] 提取 JavaScript 为 48871 字节，SHA-256 `ded53eca79076b72292d87ceec910f3d4c1194f9768162d96febf323c7949f0e`。
 - [x] 提取 JavaScript 的 `node --check` 通过。
@@ -85,8 +85,8 @@
 ## 6. 单元与当前生命周期报告
 
 - [x] PHP 单元测试为 `OK 267 checks`。
-- [x] `custom-font-full-lifecycle-report.json` 对应当前源码哈希 `075d702a5e4ba4f07191196ed63d74b1d5bd524a52ee4ff5590fc1a4cc79f772` 并通过。
-- [x] `disclosure-regression-report.json` 对应当前源码哈希 `075d702a5e4ba4f07191196ed63d74b1d5bd524a52ee4ff5590fc1a4cc79f772` 并通过（高级设置默认收起、逐组独立展开、保存不变脏、四视口无横向溢出）。
+- [x] `custom-font-full-lifecycle-report.json` 对应当前源码哈希 `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5` 并通过。
+- [x] `disclosure-regression-report.json` 对应当前源码哈希 `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5` 并通过（高级设置默认收起、逐组独立展开、保存不变脏、四视口无横向溢出）。
 - [x] `custom-font-server-lifecycle-report.json` 为紧邻前一候选后端证据（本次前端变更未改动后端逻辑）。
 - [x] 服务端生命周期确认匿名请求返回 `404`。
 - [x] 服务端生命周期确认 Poppins 返回 `200`，条件请求返回 `304`。
@@ -148,19 +148,19 @@
 
 ## 11. 最终发布包与完整性
 
-- [x] 从当前权威源（`075d702a…`）重建最终 `appearance_theme-1.1.0/` 发布目录。
+- [x] 从当前权威源（`e9bf15f1…`）重建最终 `appearance_theme-1.1.0/` 发布目录。
 - [x] 最终发布目录精确匹配 16 文件 allowlist，并包含恰好 7 张截图。
 - [x] 重新生成最终 `SHA256SUMS.txt`；15 个内容文件全部校验通过。
 - [x] 权威源、本地部署、发布 `plugin.php` 和发布 `.php1` 逐字节一致。
-- [x] 四份插件源码 SHA-256 均为 `075d702a5e4ba4f07191196ed63d74b1d5bd524a52ee4ff5590fc1a4cc79f772`。
+- [x] 四份插件源码 SHA-256 均为 `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5`。
 - [x] 最终发布目录不含数据库、凭据、Cookie、缓存、测试夹具、解码器、FontTools、用户上传字体或符号链接。
 - [x] 完成最终多副本、LF-only 和 fenced `<= 200000` 完整性检查。
-- [x] `release-integrity.py` 返回 `RELEASE OK files=16 screenshots=7 source_sha256=075d702a…`。
+- [x] `release-integrity.py` 返回 `RELEASE OK files=16 screenshots=7 source_sha256=e9bf15f1…`。
 - [x] 最终包、哈希、七张截图、样例 JSON 和第三方说明对应同一候选。
 
 ## 12. 发布负责人必须决定
 
-- [x] manifest 作者身份保持为 `woyouyule`；上游作者单独归属。
+- [x] manifest 作者身份为 `charcoal-fire-007`；上游主题/字体作者单独归属。
 - [ ] 插件整体许可证。
 - [ ] 免费/付费选择。
 - [ ] 是否同意公开完整源码。

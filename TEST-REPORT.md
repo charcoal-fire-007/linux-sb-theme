@@ -40,10 +40,10 @@
 
 | 检查 | 当前结果 |
 |---|---|
-| 权威插件源码 | 199413 字节 |
-| 源码 SHA-256 | `075d702a5e4ba4f07191196ed63d74b1d5bd524a52ee4ff5590fc1a4cc79f772` |
+| 权威插件源码 | 199421 字节 |
+| 源码 SHA-256 | `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5` |
 | 源码换行 | LF-only |
-| fenced share body | 199424 字节，距 200000 上限剩余 576 字节 |
+| fenced share body | 199432 字节，距 200000 上限剩余 568 字节 |
 | manifest | `1.1.0` / schema `2` / 每模式 27 字段 |
 | hooks / routes | 2 / 4 |
 | `content.before_delete` | 不存在 |
@@ -119,11 +119,11 @@ SQLite、MySQL 8.4、PostgreSQL 17 均进一步验证：
 | 报告 | 候选状态 | 结果 |
 |---|---|---|
 | `custom-font-lifecycle-report.json` | 前一候选（后端未变） | 通过 |
-| `custom-font-full-lifecycle-report.json` | 当前源码哈希 `075d702a5e4ba4f07191196ed63d74b1d5bd524a52ee4ff5590fc1a4cc79f772` | 通过 |
+| `custom-font-full-lifecycle-report.json` | 当前源码哈希 `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5` | 通过 |
 | `custom-font-server-lifecycle-report.json` | 紧邻前一候选后端证据（本次前端变更未改动后端） | 通过 |
-| `disclosure-regression-report.json` | 当前源码哈希 `075d702a5e4ba4f07191196ed63d74b1d5bd524a52ee4ff5590fc1a4cc79f772` | 通过 |
-| `footer-check-report.json` | 当前源码哈希 `075d702a5e4ba4f07191196ed63d74b1d5bd524a52ee4ff5590fc1a4cc79f772` | 通过 |
-| `inline-actions-report.json` | 当前源码哈希 `075d702a5e4ba4f07191196ed63d74b1d5bd524a52ee4ff5590fc1a4cc79f772` | 通过 |
+| `disclosure-regression-report.json` | 当前源码哈希 `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5` | 通过 |
+| `footer-check-report.json` | 当前源码哈希 `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5` | 通过 |
+| `inline-actions-report.json` | 当前源码哈希 `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5` | 通过 |
 
 ### 6.1 服务端生命周期精确结果
 
@@ -242,9 +242,9 @@ schema_version, name, light, dark
 - [x] 从当前权威源重建 `appearance_theme-1.1.0/`。
 - [x] 最终目录精确包含 16 个 allowlist 文件和 7 张规范截图。
 - [x] `SHA256SUMS.txt` 精确覆盖其余 15 个文件，全部校验通过。
-- [x] 权威源、本地部署、发布 `plugin.php` 与发布 `.php1` 四份源码逐字节一致，SHA-256 均为 `075d702a5e4ba4f07191196ed63d74b1d5bd524a52ee4ff5590fc1a4cc79f772`。
+- [x] 权威源、本地部署、发布 `plugin.php` 与发布 `.php1` 四份源码逐字节一致，SHA-256 均为 `e9bf15f1f3d941fc0c2a91bd8ef5472c0b714a8e6b18b128e69aa1091ef554f5`。
 - [x] 发布目录不含符号链接、独立字体、decoder/FontTools、数据库、凭据、Cookie、测试、缓存或临时文件。
-- [x] `release-integrity.py` 返回 `RELEASE OK files=16 screenshots=7 source_sha256=075d702a…`。
+- [x] `release-integrity.py` 返回 `RELEASE OK files=16 screenshots=7 source_sha256=e9bf15f1…`。
 - [x] 最终包、哈希、截图、样例 JSON 和第三方说明对应同一候选。
 
 最终本地制品已就绪，但这不表示已获得外部发布授权或执行公开分享。
