@@ -1,6 +1,6 @@
 # 外观主题（appearance_theme）
 
-`appearance_theme` 是 bbs1org 的原生账号级外观插件。当前最终发布前候选的 plugin ID 为 `appearance_theme`，manifest 版本为 `1.1.0`；发布形态仍是单个 `plugin.php`。内部主题数据使用 schema `2`，浅色和深色配置每种模式均恰好包含 27 个字段。后台插件卡片应显示 2 个 hooks、4 个 routes；不再注册 `content.before_delete`。
+`appearance_theme` 是 bbs1org 的原生账号级外观插件。当前最终发布前候选的 plugin ID 为 `appearance_theme`，manifest 版本为 `1.1.1`；发布形态仍是单个 `plugin.php`。内部主题数据使用 schema `2`，浅色和深色配置每种模式均恰好包含 27 个字段。后台插件卡片应显示 2 个 hooks、4 个 routes；不再注册 `content.before_delete`。
 
 > **当前状态：开发、最终发布前验证、16 文件发布包重建与完整性核验均已完成；当前候选已停在外部发布之前。** 尚未点击 bbs1org“分享”，未登录、发帖、上传或修改公共 Linux.SB/bbs1.org 数据，也未执行生产安装。插件整体许可证、免费/付费、源码公开、生产部署和用户上传字体治理等用户自有决定均未改变。
 
@@ -110,7 +110,7 @@ user_id -> app_users(id) ON DELETE CASCADE
 
 ## 从旧安装升级
 
-schema 版本仍为 `2`，每种模式 27 个主题字段不变，但 manifest `1.1.0` 增加了字体表、引用列、重建标记和精确外键要求。当前本地宿主在“同版本同步”时不会运行插件 `install`，因此本地 GUI 迁移实际需要先停用再重新启用插件。升级后应确认：
+schema 版本仍为 `2`，每种模式 27 个主题字段不变，但 manifest `1.1.1` 增加了字体表、引用列、重建标记和精确外键要求。当前本地宿主在“同版本同步”时不会运行插件 `install`，因此本地 GUI 迁移实际需要先停用再重新启用插件。升级后应确认：
 
 - `plugin_appearance_theme_fonts` 存在；
 - `plugin_appearance_theme_users.light_custom_font` 与 `dark_custom_font` 存在；
@@ -207,7 +207,7 @@ schema_version, name, light, dark
 - PostgreSQL 17：`PGSQL OK 89 checks`。
 - 提取 JavaScript 的 `node --check`：通过。
 - 后台插件卡片：2 个 hooks、4 个 routes；无 `content.before_delete`。
-- 完整生命周期验证在当前源码哈希 `9b29ab63…` 下通过。
+- 完整生命周期验证在当前源码哈希 `82265230…` 下通过。
 - 最近一次前端变更（高级设置默认收起、移除底部保存状态文字、“我的配色”重命名/删除改为内联在所选卡片下方、删除代码/引用字段上误导性的“启用 Markdown 渲染后显示…”提示、统一基础设置右列控件对齐（px 单位移入数字框内、字体行按钮右对齐，各行控件右边缘一致）；对 linux.sb 只读核实其引擎会渲染 <pre><code>/<code>/<blockquote>，故这些字段本就生效）通过针对性前端回归 `disclosure-regression-report.json`、`footer-check-report.json` 与 `inline-actions-report.json`（均为 Playwright chromium、外部请求全部中止）：进入高级设置时四组全部收起、逐组独立展开（7/4/6/6 项）、可再次收起、从基础设置切回仍收起、展开不弄脏保存；底部无任何状态文字，编辑后保存启用、放弃修改后禁用，有未保存修改时 `beforeunload` 弹窗触发、干净状态不触发；重命名/删除内联渲染在选中的个人配色卡片正下方、随选择切换、重命名编辑器就地替换；1280/960/375/320 px 无横向溢出、控制台错误 0，且不修改已保存账号状态。
 - 真实 HTTP 服务器字体生命周期（紧邻前一候选后端证据，本次前端变更未改动后端逻辑）：有效上传与重建、私有 `200`/`304`、匿名/错误哈希/旧哈希/已删除字体路由 `404`、损坏 Brotli `422`、无效或超限上传 `422`、替换与删除均符合预期。
 
@@ -223,7 +223,7 @@ schema_version, name, light, dark
 
 当前本地账号状态为用户自行保存的 Typora Docsify / 浅色，字体行 0、字体引用 0，三张插件表均为精确级联外键；前端回归测试未修改该状态。
 
-最终 16 文件发布目录需按当前权威源哈希 `9b29ab63…` 重建并重新生成 `SHA256SUMS.txt`，再核对四份源码逐字节一致并通过 `release-integrity.py`。完整当前边界见 [TEST-REPORT.md](TEST-REPORT.md)。只声明在本地 bbs1org v8.5.29 候选环境验证，更早版本不作承诺。
+最终 16 文件发布目录需按当前权威源哈希 `82265230…` 重建并重新生成 `SHA256SUMS.txt`，再核对四份源码逐字节一致并通过 `release-integrity.py`。完整当前边界见 [TEST-REPORT.md](TEST-REPORT.md)。只声明在本地 bbs1org v8.5.29 候选环境验证，更早版本不作承诺。
 
 ## 当前权威源指标
 
@@ -231,11 +231,11 @@ schema_version, name, light, dark
 
 | 对象 | 大小 | SHA-256 |
 |---|---:|---|
-| `app/plugins/appearance_theme/plugin.php` | 170524 字节 | `9b29ab6392ca50a460a50a0c1768bb59d4311a0b4451c5a847d16064e4bce0cf` |
+| `app/plugins/appearance_theme/plugin.php` | 170555 字节 | `8226523063c169759ee3fe0b44ca2f33648ffe643ac9b9cd40bfd4b0edf8a4e7` |
 | 提取 CSS | 48932 字节 | `484a068f4d11b4d33fb7c9b2f3ad64674004d576d998ca84f5f7e8093047c3d7` |
 | 提取 JavaScript | 48724 字节 | `0fafe685a21d4d77b7c1e8143e8c598ad7b4cf3d741eb8e468e53de3d4fe4b58` |
 
-权威源码为 LF-only。用于 bbs1org 分享字段的 fenced body 为 170535 字节，不超过 200000 字节限制，剩余 29465 字节。该数值和本地制品都不表示已经执行“分享”或获得外部发布授权。
+权威源码为 LF-only。用于 bbs1org 分享字段的 fenced body 为 170566 字节，不超过 200000 字节限制，剩余 29434 字节。该数值和本地制品都不表示已经执行“分享”或获得外部发布授权。
 
 ## 安全边界
 

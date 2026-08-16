@@ -1,9 +1,9 @@
-# appearance_theme 1.1.0 测试报告
+# appearance_theme 1.1.1 测试报告
 
 - **状态：当前候选的静态检查、单元测试、三数据库测试、字体生命周期、服务端生命周期均已通过；最近一次前端变更（高级设置默认收起）已通过针对性前端回归验证。最终 16 文件发布包需按当前源码哈希重建并重新核验校验和后方可分享。外部发布与生产安装未执行。**
 - 文档日期：2026-08-14
 - 插件 ID：`appearance_theme`
-- manifest 版本：`1.1.0`
+- manifest 版本：`1.1.1`
 - 内部主题 schema：`2`，浅色/深色各 27 个字段
 - 发布形态：原生单文件 PHP
 
@@ -23,7 +23,7 @@
 |---|---|
 | 权威源 | `app/plugins/appearance_theme/plugin.php` |
 | 插件 ID | `appearance_theme` |
-| manifest 版本 | `1.1.0` |
+| manifest 版本 | `1.1.1` |
 | 源码形态 | 原生单文件 PHP |
 | 主题 schema | `2` |
 | schema 2 字段 | 浅色 27、深色 27 |
@@ -40,11 +40,11 @@
 
 | 检查 | 当前结果 |
 |---|---|
-| 权威插件源码 | 170524 字节 |
-| 源码 SHA-256 | `9b29ab6392ca50a460a50a0c1768bb59d4311a0b4451c5a847d16064e4bce0cf` |
+| 权威插件源码 | 170555 字节 |
+| 源码 SHA-256 | `8226523063c169759ee3fe0b44ca2f33648ffe643ac9b9cd40bfd4b0edf8a4e7` |
 | 源码换行 | LF-only |
-| fenced share body | 170535 字节，距 200000 上限剩余 29465 字节 |
-| manifest | `1.1.0` / schema `2` / 每模式 27 字段 |
+| fenced share body | 170566 字节，距 200000 上限剩余 29434 字节 |
+| manifest | `1.1.1` / schema `2` / 每模式 27 字段 |
 | hooks / routes | 2 / 4 |
 | `content.before_delete` | 不存在 |
 | 提取 CSS | 48932 字节，SHA-256 `484a068f4d11b4d33fb7c9b2f3ad64674004d576d998ca84f5f7e8093047c3d7` |
@@ -119,11 +119,11 @@ SQLite、MySQL 8.4、PostgreSQL 17 均进一步验证：
 | 报告 | 候选状态 | 结果 |
 |---|---|---|
 | `custom-font-lifecycle-report.json` | 前一候选（后端未变） | 通过 |
-| `custom-font-full-lifecycle-report.json` | 当前源码哈希 `9b29ab6392ca50a460a50a0c1768bb59d4311a0b4451c5a847d16064e4bce0cf` | 通过 |
+| `custom-font-full-lifecycle-report.json` | 当前源码哈希 `8226523063c169759ee3fe0b44ca2f33648ffe643ac9b9cd40bfd4b0edf8a4e7` | 通过 |
 | `custom-font-server-lifecycle-report.json` | 紧邻前一候选后端证据（本次前端变更未改动后端） | 通过 |
-| `disclosure-regression-report.json` | 当前源码哈希 `9b29ab6392ca50a460a50a0c1768bb59d4311a0b4451c5a847d16064e4bce0cf` | 通过 |
-| `footer-check-report.json` | 当前源码哈希 `9b29ab6392ca50a460a50a0c1768bb59d4311a0b4451c5a847d16064e4bce0cf` | 通过 |
-| `inline-actions-report.json` | 当前源码哈希 `9b29ab6392ca50a460a50a0c1768bb59d4311a0b4451c5a847d16064e4bce0cf` | 通过 |
+| `disclosure-regression-report.json` | 当前源码哈希 `8226523063c169759ee3fe0b44ca2f33648ffe643ac9b9cd40bfd4b0edf8a4e7` | 通过 |
+| `footer-check-report.json` | 当前源码哈希 `8226523063c169759ee3fe0b44ca2f33648ffe643ac9b9cd40bfd4b0edf8a4e7` | 通过 |
+| `inline-actions-report.json` | 当前源码哈希 `8226523063c169759ee3fe0b44ca2f33648ffe643ac9b9cd40bfd4b0edf8a4e7` | 通过 |
 
 ### 6.1 服务端生命周期精确结果
 
@@ -239,12 +239,12 @@ schema_version, name, light, dark
 
 ## 10. 最终发布包与完整性
 
-- [x] 从当前权威源重建 `appearance_theme-1.1.0/`。
+- [x] 从当前权威源重建 `appearance_theme-1.1.1/`。
 - [x] 最终目录精确包含 16 个 allowlist 文件和 7 张规范截图。
 - [x] `SHA256SUMS.txt` 精确覆盖其余 15 个文件，全部校验通过。
-- [x] 权威源、本地部署、发布 `plugin.php` 与发布 `.php1` 四份源码逐字节一致，SHA-256 均为 `9b29ab6392ca50a460a50a0c1768bb59d4311a0b4451c5a847d16064e4bce0cf`。
+- [x] 权威源、本地部署、发布 `plugin.php` 与发布 `.php1` 四份源码逐字节一致，SHA-256 均为 `8226523063c169759ee3fe0b44ca2f33648ffe643ac9b9cd40bfd4b0edf8a4e7`。
 - [x] 发布目录不含符号链接、独立字体、decoder/FontTools、数据库、凭据、Cookie、测试、缓存或临时文件。
-- [x] `release-integrity.py` 返回 `RELEASE OK files=16 screenshots=7 source_sha256=9b29ab63…`。
+- [x] `release-integrity.py` 返回 `RELEASE OK files=16 screenshots=7 source_sha256=82265230…`。
 - [x] 最终包、哈希、截图、样例 JSON 和第三方说明对应同一候选。
 
 最终本地制品已就绪，但这不表示已获得外部发布授权或执行公开分享。

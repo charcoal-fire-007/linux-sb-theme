@@ -1741,8 +1741,8 @@ JS
 }
 
 return [
-  'id'=>'appearance_theme','name'=>'外观主题','version'=>'1.1.0',
-  'description'=>'自定义论坛浅色和深色外观，并同步到账号。','author'=>'charcoal-fire-007',
+  'id'=>'appearance_theme','name'=>'外观主题','version'=>'1.1.1',
+  'description'=>'切换论坛主题外观：浅色/深色与内置与自定义配色，更原生的颜色。','author'=>'charcoal-fire-007',
   'assets'=>['css'=>'appearance_theme_css','js'=>'appearance_theme_js'],
   'hooks'=>['page.head'=>'appearance_theme_page_head','user.menu_links'=>'appearance_theme_menu_links'],
   'routes'=>[
